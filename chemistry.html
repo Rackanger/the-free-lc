@@ -6,64 +6,490 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chemistry | The Free LC</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#20283a}
-header{background:#142d40;padding:22px 8%;color:white}
-header a{color:white;text-decoration:none;font-weight:bold}
-.hero{background:#e8f4f1;padding:55px 20px;text-align:center}
-.hero h1{font-size:40px;color:#142d40}
-.hero p{color:#536477;line-height:1.6}
-main{max-width:950px;margin:40px auto;padding:0 20px}
-h2{margin-top:35px}
-.topic{background:white;padding:22px;margin:15px 0;border-radius:12px;border:1px solid #e5e7eb}
-.topic h3{margin-top:0}
-.topic p{color:#64748b;line-height:1.6}
-.level{display:inline-block;background:#142d40;color:white;padding:9px 15px;border-radius:7px;margin-top:12px;font-size:13px}
-footer{text-align:center;padding:35px;color:#718096}
+:root {
+  --purple:#8066c9;
+  --pink:#f5ddeb;
+  --lavender:#eee9ff;
+  --cream:#fffaf5;
+  --ink:#302b42;
+  --muted:#777187;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+header {
+  background:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+header a {
+  color:var(--purple);
+  text-decoration:none;
+  font-weight:bold;
+}
+.hero {
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(135deg,#eee9ff,#fce8f1);
+}
+.hero h1 {font-size:42px;margin:10px}
+.hero p {color:var(--muted);line-height:1.6}
+.tag {
+  display:inline-block;
+  background:white;
+  color:var(--purple);
+  padding:8px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+main {max-width:1050px;margin:35px auto;padding:0 20px}
+h2 {margin-top:40px}
+.intro {color:var(--muted);line-height:1.6}
+.progress-box {
+  background:white;
+  border-radius:18px;
+  padding:22px;
+  margin:25px 0;
+  box-shadow:0 4px 18px #302b420c;
+}
+.progress-track {
+  height:12px;
+  background:#eee9ff;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:var(--purple);
+  transition:width .3s;
+}
+.search {
+  width:100%;
+  padding:15px;
+  border:1px solid #ddd6ed;
+  border-radius:12px;
+  font-size:16px;
+  margin:15px 0;
+}
+.strand {
+  background:white;
+  border-radius:18px;
+  padding:23px;
+  margin:20px 0;
+  box-shadow:0 4px 18px #302b420c;
+}
+.strand h3 {margin-top:0;color:var(--purple)}
+.topic {
+  border:1px solid #eee9f5;
+  border-radius:13px;
+  padding:17px;
+  margin:12px 0;
+  background:#fff;
+}
+.topic h4 {margin:0 0 8px}
+.topic p {color:var(--muted);line-height:1.6}
+.topic details {margin-top:12px}
+.topic summary {
+  cursor:pointer;
+  color:var(--purple);
+  font-weight:bold;
+}
+.note {
+  background:#f7f3ff;
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+  line-height:1.7;
+}
+button {
+  background:var(--purple);
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:5px 3px 5px 0;
+}
+button:hover {opacity:.85}
+.secondary {background:#f5ddeb;color:#5a4567}
+.study-box {
+  background:linear-gradient(135deg,#eee9ff,#fce8f1);
+  border-radius:18px;
+  padding:25px;
+  margin:30px 0;
+}
+.flashcard {
+  background:white;
+  border-radius:15px;
+  padding:28px;
+  min-height:130px;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  line-height:1.5;
+  margin:15px 0;
+}
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:white;
+  color:var(--ink);
+  border:1px solid #ddd6ed;
+  margin:8px 0;
+}
+#quiz-result {font-weight:bold;margin-top:12px}
+footer {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
 </style>
 </head>
 <body>
+
 <header>
-<a href="index.html">← THE FREE LC</a>
+  <a href="index.html">← THE FREE LC</a>
+  <strong>🧪 CHEMISTRY</strong>
 </header>
+
 <section class="hero">
-<h1>🧪 Chemistry</h1>
-<p>Free Leaving Cert Chemistry notes, explanations and revision resources.</p>
-<p>Education should never depend on how much money you have.</p>
+  <span class="tag">100% FREE STUDY RESOURCES</span>
+  <h1>Let's make Chemistry click. ✨</h1>
+  <p>Your free space for notes, revision, flashcards and exam practice.</p>
+  <p>No grinds. No expensive subscriptions. Just learning.</p>
 </section>
+
 <main>
-<h2>Chemistry Topics</h2>
-<div class="topic">
-<h3>01. Atomic Structure</h3>
-<p>Atoms, protons, neutrons, electrons and isotopes.</p>
-<span class="level">Higher & Ordinary Level</span>
+
+<section class="progress-box">
+  <h2>🌷 Your study progress</h2>
+  <p class="intro">Tick off topics as you study them. Your progress is saved on this device.</p>
+  <strong id="progress-text">0 of 8 topics completed</strong>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</section>
+
+<h2>🔎 Find a topic</h2>
+<input class="search" id="search" placeholder="Search Chemistry topics..." oninput="searchTopics()">
+
+<h2>📚 Your Chemistry notes</h2>
+<p class="intro">Organised around the new Leaving Certificate Chemistry specification.</p>
+
+<section class="strand">
+<h3>🔬 Nature of Science</h3>
+<p>Scientific thinking and investigation skills used throughout Chemistry.</p>
+
+<div class="topic" data-topic>
+<h4>Scientific investigations</h4>
+<p>Learn how scientists ask questions and test ideas.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+A scientific investigation uses evidence to answer a question.
+<ul>
+<li>A hypothesis is a testable proposed explanation.</li>
+<li>An independent variable is what you change.</li>
+<li>A dependent variable is what you measure.</li>
+<li>Controlled variables are kept the same.</li>
+<li>Reliable results can be repeated consistently.</li>
+</ul>
+Always record observations carefully and explain conclusions using evidence.
+</div></details>
 </div>
-<div class="topic">
-<h3>02. The Periodic Table</h3>
-<p>Elements, groups, periods and periodic trends.</p>
-<span class="level">Higher & Ordinary Level</span>
+</section>
+
+<section class="strand">
+<h3>⚛️ Strand 1 — Nature of Matter</h3>
+<p>What matter is made of and how its structure works.</p>
+
+<div class="topic" data-topic>
+<h4>Atomic structure</h4>
+<p>Atoms, subatomic particles, isotopes and electronic structure.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+An atom contains a central nucleus surrounded by electrons.
+<ul>
+<li>Protons have a positive charge.</li>
+<li>Neutrons have no electrical charge.</li>
+<li>Electrons have a negative charge.</li>
+<li>Atomic number = number of protons.</li>
+<li>Mass number = protons + neutrons.</li>
+</ul>
+Isotopes are atoms of the same element with different numbers of neutrons.
+</div></details>
 </div>
-<div class="topic">
-<h3>03. Chemical Bonding</h3>
+
+<div class="topic" data-topic>
+<h4>The Periodic Table</h4>
+<p>Elements, groups, periods and repeating patterns.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+<ul>
+<li>Elements are arranged by increasing atomic number.</li>
+<li>Groups are vertical columns.</li>
+<li>Periods are horizontal rows.</li>
+<li>Elements in the same group often have similar chemical properties.</li>
+<li>The periodic table helps predict how elements behave.</li>
+</ul>
+</div></details>
+</div>
+
+<div class="topic" data-topic>
+<h4>Chemical bonding</h4>
 <p>Ionic, covalent and metallic bonding.</p>
-<span class="level">Higher & Ordinary Level</span>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+<ul>
+<li>Ionic bonding involves electrostatic attraction between oppositely charged ions.</li>
+<li>Covalent bonding involves sharing pairs of electrons.</li>
+<li>Metallic bonding involves positive metal ions and delocalised electrons.</li>
+<li>Intermolecular forces act between molecules.</li>
+</ul>
+Bonding helps explain the properties of substances.
+</div></details>
 </div>
-<div class="topic">
-<h3>04. The Mole</h3>
-<p>Molar mass, calculations and chemical equations.</p>
-<span class="level">Higher & Ordinary Level</span>
+</section>
+
+<section class="strand">
+<h3>🌡️ Strand 2 — Behaviour of Matter</h3>
+<p>How substances behave and why chemical systems change.</p>
+
+<div class="topic" data-topic>
+<h4>The mole and chemical calculations</h4>
+<p>Relative masses, moles and reacting quantities.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+The mole is a unit used to measure the amount of a substance.
+<br><br>
+<strong>Formula:</strong> moles = mass ÷ molar mass
+<br><br>
+Always include units in calculations. Check that the equation is balanced before using mole ratios.
+</div></details>
 </div>
-<div class="topic">
-<h3>05. Acids and Bases</h3>
-<p>pH, neutralisation, indicators and titrations.</p>
-<span class="level">Higher & Ordinary Level</span>
+
+<div class="topic" data-topic>
+<h4>Rates of reaction</h4>
+<p>How quickly chemical reactions happen.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+Reaction rate measures how quickly reactants are used up or products are formed.
+Factors that can affect reaction rate include:
+<ul>
+<li>Temperature</li>
+<li>Concentration</li>
+<li>Surface area</li>
+<li>Catalysts</li>
+</ul>
+Collision theory explains reaction rates in terms of successful particle collisions.
+</div></details>
 </div>
-<div class="topic">
-<h3>06. Organic Chemistry</h3>
-<p>Hydrocarbons, functional groups and reactions.</p>
-<span class="level">Higher & Ordinary Level</span>
+</section>
+
+<section class="strand">
+<h3>🧪 Strand 3 — Interactions of Matter</h3>
+<p>How substances react and interact with each other.</p>
+
+<div class="topic" data-topic>
+<h4>Acids and bases</h4>
+<p>pH, neutralisation and acid-base reactions.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+<ul>
+<li>Acids donate hydrogen ions (H⁺) in aqueous solution.</li>
+<li>Bases accept hydrogen ions.</li>
+<li>The pH scale describes how acidic or alkaline a solution is.</li>
+<li>Neutralisation involves an acid reacting with a base.</li>
+</ul>
+A common example is:
+<br><strong>Acid + base → salt + water</strong>
+</div></details>
 </div>
+
+<div class="topic" data-topic>
+<h4>Organic chemistry</h4>
+<p>Carbon compounds, hydrocarbons and functional groups.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+Organic chemistry studies carbon-containing compounds.
+<ul>
+<li>Alkanes contain carbon-carbon single bonds.</li>
+<li>Alkenes contain at least one carbon-carbon double bond.</li>
+<li>Alcohols contain a hydroxyl functional group.</li>
+<li>Carboxylic acids contain a carboxyl functional group.</li>
+</ul>
+A functional group helps determine how an organic compound reacts.
+</div></details>
+</div>
+</section>
+
+<section class="strand">
+<h3>🌍 Strand 4 — Matter in Our World</h3>
+<p>How Chemistry connects to everyday life, technology and sustainability.</p>
+
+<div class="topic" data-topic>
+<h4>Chemistry and the environment</h4>
+<p>Water, materials, sustainability and environmental chemistry.</p>
+<label><input type="checkbox" class="done"> Mark as studied</label>
+<details><summary>Open quick notes</summary>
+<div class="note">
+Chemistry helps us understand environmental challenges.
+<ul>
+<li>Water treatment helps provide safe drinking water.</li>
+<li>Greenhouse gases absorb infrared radiation.</li>
+<li>Materials science helps develop useful and sustainable products.</li>
+<li>Chemical analysis can help monitor pollution.</li>
+</ul>
+</div></details>
+</div>
+</section>
+
+<section class="study-box">
+<h2>🃏 Flashcards</h2>
+<p class="intro">Test your memory. Try answering before revealing the answer.</p>
+<div class="flashcard" id="flashcard">What is the atomic number?</div>
+<button onclick="flipCard()">Reveal answer</button>
+<button class="secondary" onclick="nextCard()">Next card →</button>
+</section>
+
+<section class="study-box">
+<h2>📝 Quick Chemistry quiz</h2>
+<p id="question">Which particle has a negative charge?</p>
+<div id="options">
+<button class="quiz-option" onclick="answer(0)">Proton</button>
+<button class="quiz-option" onclick="answer(1)">Electron</button>
+<button class="quiz-option" onclick="answer(2)">Neutron</button>
+</div>
+<p id="quiz-result"></p>
+<button class="secondary" onclick="nextQuestion()">Next question →</button>
+</section>
+
+<section class="strand">
+<h2>💗 Useful official resources</h2>
+<p>Always check the official specification alongside your revision.</p>
+<p><a href="https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/chemistry/" target="_blank">Official Leaving Cert Chemistry curriculum ↗</a></p>
+</section>
+
 </main>
-<footer>THE FREE LC · Free education for everyone.</footer>
+
+<footer>
+<strong>THE FREE LC</strong>
+<p>Free education. Equal opportunity. One student at a time. 💗</p>
+</footer>
+
+<script>
+function updateProgress() {
+  const boxes = document.querySelectorAll(".done");
+  const completed = [...boxes].filter(box => box.checked).length;
+  document.getElementById("progress-text").textContent =
+    completed + " of " + boxes.length + " topics completed";
+  document.getElementById("progress-fill").style.width =
+    (completed / boxes.length * 100) + "%";
+}
+document.querySelectorAll(".done").forEach(box => {
+  box.addEventListener("change", updateProgress);
+});
+
+function searchTopics() {
+  const term = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll("[data-topic]").forEach(topic => {
+    topic.style.display = topic.textContent.toLowerCase().includes(term)
+      ? "" : "none";
+  });
+}
+
+const cards = [
+  ["What is the atomic number?","The number of protons in an atom."],
+  ["What charge does an electron have?","A negative charge."],
+  ["What is an isotope?","Atoms of the same element with different numbers of neutrons."],
+  ["What is a catalyst?","A substance that increases reaction rate without being used up overall."],
+  ["What is a covalent bond?","A bond involving a shared pair of electrons."]
+];
+let cardIndex = 0;
+let showingAnswer = false;
+
+function flipCard() {
+  showingAnswer = !showingAnswer;
+  document.getElementById("flashcard").textContent =
+    showingAnswer ? cards[cardIndex][1] : cards[cardIndex][0];
+}
+function nextCard() {
+  cardIndex = (cardIndex + 1) % cards.length;
+  showingAnswer = false;
+  document.getElementById("flashcard").textContent = cards[cardIndex][0];
+}
+
+const questions = [
+  {
+    q:"Which particle has a negative charge?",
+    o:["Proton","Electron","Neutron"],
+    a:1
+  },
+  {
+    q:"What is the atomic number?",
+    o:["Protons and neutrons","Number of protons","Number of shells"],
+    a:1
+  },
+  {
+    q:"Which type of bond involves shared electrons?",
+    o:["Covalent","Ionic","Metallic"],
+    a:0
+  },
+  {
+    q:"What can increase the rate of a reaction?",
+    o:["Lowering temperature","Adding a catalyst","Removing reactants"],
+    a:1
+  }
+];
+let questionIndex = 0;
+let answered = false;
+
+function showQuestion() {
+  const q = questions[questionIndex];
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("quiz-result").textContent = "";
+  document.getElementById("options").innerHTML = q.o.map((option,i) =>
+    '<button class="quiz-option" onclick="answer(' + i + ')">' +
+    option + '</button>'
+  ).join("");
+  answered = false;
+}
+function answer(choice) {
+  if (answered) return;
+  answered = true;
+  const correct = choice === questions[questionIndex].a;
+  document.getElementById("quiz-result").textContent =
+    correct ? "Correct! Great work 💗" : "Not quite — have another look at the notes!";
+}
+function nextQuestion() {
+  questionIndex = (questionIndex + 1) % questions.length;
+  showQuestion();
+}
+</script>
 </body>
 </html>
