@@ -1,0 +1,1336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nature of Science | Free LC Chemistry</title>
+
+<style>
+:root {
+  --bg: #f8f8fc;
+  --card: #ffffff;
+  --text: #25243a;
+  --muted: #85849a;
+  --accent: #8575e8;
+  --soft: #eeeaff;
+  --border: #ecebf3;
+  --green: #dff5e9;
+}
+
+.dark {
+  --bg: #171625;
+  --card: #232136;
+  --text: #f5f3ff;
+  --muted: #aaa6bd;
+  --soft: #35304e;
+  --border: #39364d;
+  --green: #234537;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .25s;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  margin-bottom: 7px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.tagline {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 38px;
+}
+
+.nav-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin: 25px 10px 12px;
+}
+
+.nav button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 12px;
+  border-radius: 11px;
+  text-align: left;
+  font-size: 13px;
+  margin-bottom: 4px;
+  transition: .2s;
+}
+
+.nav button:hover,
+.nav button.active {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.free-box {
+  margin-top: 40px;
+  background: var(--soft);
+  padding: 17px;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.free-box strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* MAIN */
+
+main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 30px 6%;
+  max-width: 1500px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  gap: 15px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.theme-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #eeeaff, #e5f3ff);
+  color: #292443;
+  border-radius: 23px;
+  padding: 40px;
+  margin-bottom: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero small {
+  font-weight: 800;
+  color: #8272d9;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(29px, 4vw, 43px);
+  letter-spacing: -1.7px;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #68637f;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 20px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #68637f;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.section-heading {
+  margin: 35px 0 18px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+}
+
+.card h3 {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.card-number {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.progress-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 17px;
+  margin-top: 20px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--soft);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 13px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: .3s;
+}
+
+/* NOTES */
+
+.note {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 17px;
+  margin-bottom: 16px;
+  scroll-margin-top: 25px;
+}
+
+.note h3 {
+  font-size: 17px;
+  margin-bottom: 13px;
+}
+
+.note p, .note li {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.note ul {
+  padding-left: 20px;
+  margin: 12px 0;
+}
+
+.note strong {
+  color: var(--text);
+}
+
+.highlight {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.exam-tip {
+  background: var(--green);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* FLASHCARDS */
+
+.flashcard {
+  background: linear-gradient(135deg, #8877ed, #a899f5);
+  color: white;
+  border-radius: 22px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.flashcard:hover {
+  transform: translateY(-3px);
+}
+
+.flashcard small {
+  opacity: .8;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.flashcard h2 {
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.flashcard p {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 25px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: white;
+}
+
+.btn.secondary {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.flash-progress {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+/* QUIZ */
+
+.question-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 15px;
+}
+
+.question-box h3 {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  text-align: left;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.option:hover {
+  border-color: var(--accent);
+}
+
+.option.correct {
+  background: var(--green);
+  border-color: #70bd94;
+}
+
+.option.wrong {
+  background: #ffe8e8;
+  border-color: #e78d8d;
+  color: #8d3939;
+}
+
+.feedback {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* SEARCH */
+
+.search {
+  width: 100%;
+  padding: 14px 17px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 12px;
+  outline: none;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.search:focus {
+  border-color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 55px 10px 20px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media(max-width: 850px) {
+  .sidebar {
+    display: none;
+    z-index: 10;
+    box-shadow: 5px 0 25px #0001;
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .mobile-menu {
+    display: block;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">study<span>space.</span></div>
+  <div class="tagline">FREE LEAVING CERT RESOURCES</div>
+
+  <div class="nav-label">YOUR CLASSROOM</div>
+
+  <div class="nav">
+    <button class="active" onclick="showSection('overview',this)">⌂ &nbsp; Overview</button>
+    <button onclick="showSection('notes',this)">▤ &nbsp; Study notes</button>
+    <button onclick="showSection('flashcards',this)">▣ &nbsp; Flashcards</button>
+    <button onclick="showSection('quiz',this)">✎ &nbsp; Test yourself</button>
+    <button onclick="showSection('keyfacts',this)">✦ &nbsp; Key facts</button>
+  </div>
+
+  <div class="nav-label">CHAPTER</div>
+
+  <div class="nav">
+    <button onclick="showSection('notes',this); document.getElementById('topic1').scrollIntoView()">1.1 Introduction</button>
+    <button onclick="showSection('notes',this); document.getElementById('topic2').scrollIntoView()">1.2 How scientists work</button>
+    <button onclick="showSection('notes',this); document.getElementById('topic3').scrollIntoView()">1.3 Scientific ideas</button>
+    <button onclick="showSection('notes',this); document.getElementById('topic4').scrollIntoView()">1.4 Global science</button>
+    <button onclick="showSection('notes',this); document.getElementById('topic5').scrollIntoView()">1.5 Models in chemistry</button>
+    <button onclick="showSection('notes',this); document.getElementById('topic6').scrollIntoView()">1.6 Science in society</button>
+  </div>
+
+  <div class="free-box">
+    <strong>♡ Education for everyone.</strong>
+    Quality Leaving Cert resources should never depend on how much money you have.
+  </div>
+
+</aside>
+
+<main>
+
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <span class="breadcrumb">Chemistry / Chapter 01</span>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">☾ Theme</button>
+  </div>
+
+  <!-- OVERVIEW -->
+
+  <section class="section active" id="overview">
+
+    <div class="hero">
+      <small>LEAVING CERT CHEMISTRY · CHAPTER 01</small>
+      <h1>The Nature of Science 🧪</h1>
+      <p>
+        Understand how science works, how scientific knowledge
+        develops and how chemistry shapes the world around us.
+        Learn the concepts, test your knowledge and build confidence.
+      </p>
+      <div class="hero-meta">
+        <span>📚 6 Subtopics</span>
+        <span>🧠 Flashcards</span>
+        <span>✏️ Practice quiz</span>
+        <span>⏱ Self-paced</span>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h2>Let's get started.</h2>
+      <p>Choose how you want to study this chapter.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" onclick="showSection('notes')" style="cursor:pointer">
+        <div class="card-number">01 / LEARN</div>
+        <h3>Study notes</h3>
+        <p>Clear explanations of all six sections, with important definitions and examples.</p>
+      </div>
+
+      <div class="card" onclick="showSection('flashcards')" style="cursor:pointer">
+        <div class="card-number">02 / MEMORISE</div>
+        <h3>Flashcards</h3>
+        <p>Test your recall with interactive question-and-answer cards.</p>
+      </div>
+
+      <div class="card" onclick="showSection('quiz')" style="cursor:pointer">
+        <div class="card-number">03 / PRACTISE</div>
+        <h3>Test yourself</h3>
+        <p>Multiple-choice questions to check your understanding.</p>
+      </div>
+
+    </div>
+
+    <div class="progress-card">
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <strong>Your chapter progress</strong>
+        <span id="progressText">0% completed</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:10px">
+        Tick off sections as you complete them.
+      </p>
+    </div>
+
+    <div class="section-heading">
+      <h2>Chapter contents</h2>
+      <p>Six sections to master.</p>
+    </div>
+
+    <div class="grid" id="topicGrid"></div>
+
+  </section>
+
+
+  <!-- NOTES -->
+
+  <section class="section" id="notes">
+
+    <div class="section-heading">
+      <h2>Study notes</h2>
+      <p>Chapter 1 · The Nature of Science</p>
+    </div>
+
+    <input class="search" id="searchNotes"
+      placeholder="⌕ Search your notes..."
+      oninput="searchNotes()">
+
+    <div class="note" id="topic1">
+      <div class="card-number">1.1 · INTRODUCTION</div>
+      <h3>What is science?</h3>
+
+      <p>
+        Science is the systematic study of the natural world
+        through observation, investigation and experimentation.
+        It aims to develop explanations for how the world works.
+      </p>
+
+      <div class="highlight">
+        <strong>Important definition:</strong><br>
+        Science is a systematic and evidence-based way of
+        investigating the natural world.
+      </div>
+
+      <p>Science involves three important activities:</p>
+
+      <ul>
+        <li><strong>Observation:</strong> Gathering information about the world using our senses or scientific instruments.</li>
+        <li><strong>Investigation:</strong> Exploring a question or problem using a structured approach.</li>
+        <li><strong>Experimentation:</strong> Carrying out controlled tests to collect evidence.</li>
+      </ul>
+
+      <p>
+        Chemistry is the branch of science concerned with
+        the composition, structure, properties and changes
+        of matter.
+      </p>
+
+      <div class="exam-tip">
+        ⭐ <strong>Remember:</strong> Chemistry helps us understand
+        substances, how they interact and how new substances form.
+      </div>
+    </div>
+
+
+    <div class="note" id="topic2">
+      <div class="card-number">1.2 · HOW SCIENTISTS WORK</div>
+      <h3>The scientific method</h3>
+
+      <p>
+        Scientists use a systematic approach to investigate
+        questions and develop explanations supported by evidence.
+      </p>
+
+      <p><strong>A typical scientific investigation involves:</strong></p>
+
+      <ul>
+        <li><strong>1. Observation:</strong> Notice something that needs explaining.</li>
+        <li><strong>2. Question:</strong> Identify what you want to investigate.</li>
+        <li><strong>3. Hypothesis:</strong> Suggest a possible explanation that can be tested.</li>
+        <li><strong>4. Experiment:</strong> Design and carry out an investigation.</li>
+        <li><strong>5. Results:</strong> Record observations and measurements.</li>
+        <li><strong>6. Analysis:</strong> Examine the results and look for patterns.</li>
+        <li><strong>7. Conclusion:</strong> Decide what the evidence suggests.</li>
+        <li><strong>8. Communication:</strong> Share the findings so others can examine them.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Hypothesis:</strong> A proposed explanation
+        that can be tested through investigation.
+      </div>
+
+      <p><strong>Variables in an experiment</strong></p>
+
+      <ul>
+        <li><strong>Independent variable:</strong> The variable deliberately changed.</li>
+        <li><strong>Dependent variable:</strong> The variable measured or observed.</li>
+        <li><strong>Controlled variables:</strong> Factors kept constant to make the experiment fair.</li>
+      </ul>
+
+      <p>
+        Repeated experiments help scientists check whether
+        results are reliable. Other scientists should also
+        be able to repeat an investigation.
+      </p>
+
+      <div class="exam-tip">
+        ⭐ <strong>Exam tip:</strong> Learn the difference
+        between independent, dependent and controlled variables.
+        Be able to identify each in an experiment.
+      </div>
+    </div>
+
+
+    <div class="note" id="topic3">
+      <div class="card-number">1.3 · SCIENTIFIC IDEAS</div>
+      <h3>How scientific ideas change over time</h3>
+
+      <p>
+        Scientific knowledge is not fixed. Ideas can be
+        developed, improved or replaced when new evidence
+        becomes available.
+      </p>
+
+      <ul>
+        <li>Scientists investigate existing explanations.</li>
+        <li>New experiments may produce unexpected results.</li>
+        <li>Evidence may support or challenge an existing theory.</li>
+        <li>Scientific explanations can then be modified.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Key concept:</strong> Scientific knowledge
+        develops as new evidence becomes available.
+      </div>
+
+      <p><strong>Example: Models of the atom</strong></p>
+
+      <p>
+        Scientists' understanding of atomic structure
+        developed over time as experiments provided new evidence.
+      </p>
+
+      <ul>
+        <li>Dalton proposed that matter consists of atoms.</li>
+        <li>Thomson identified the electron and proposed the plum pudding model.</li>
+        <li>Rutherford's experiments led to the nuclear model.</li>
+        <li>Bohr developed a model involving specific electron energy levels.</li>
+        <li>Further evidence contributed to the modern orbital model.</li>
+      </ul>
+
+      <div class="exam-tip">
+        ⭐ <strong>Remember:</strong> Scientific models change
+        when new evidence shows that an existing explanation
+        is incomplete or inaccurate.
+      </div>
+    </div>
+
+
+    <div class="note" id="topic4">
+      <div class="card-number">1.4 · SCIENCE AS A GLOBAL ENTERPRISE</div>
+      <h3>Science around the world</h3>
+
+      <p>
+        Science is a global activity. Scientists from
+        different countries, cultures and backgrounds
+        collaborate to develop knowledge and solve problems.
+      </p>
+
+      <p><strong>Why international collaboration matters:</strong></p>
+
+      <ul>
+        <li>Scientists can share knowledge and expertise.</li>
+        <li>Research can be checked and repeated by other scientists.</li>
+        <li>Large research projects can combine resources.</li>
+        <li>Scientific discoveries can benefit people worldwide.</li>
+      </ul>
+
+      <p><strong>Examples of international scientific work:</strong></p>
+
+      <ul>
+        <li>Research into climate change.</li>
+        <li>Development of new medicines.</li>
+        <li>Research into renewable energy.</li>
+        <li>International space research.</li>
+        <li>Development of new materials.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Peer review:</strong> The process in which
+        other experts evaluate scientific research before
+        it is published.
+      </div>
+
+      <div class="exam-tip">
+        ⭐ <strong>Remember:</strong> Sharing research and
+        peer review help improve the quality and reliability
+        of scientific knowledge.
+      </div>
+    </div>
+
+
+    <div class="note" id="topic5">
+      <div class="card-number">1.5 · MODELS IN CHEMISTRY</div>
+      <h3>Why do scientists use models?</h3>
+
+      <p>
+        Many things studied in chemistry are too small,
+        too large or too complex to observe directly.
+        Scientists use models to help explain and understand them.
+      </p>
+
+      <p><strong>A scientific model can be:</strong></p>
+
+      <ul>
+        <li>A diagram or drawing.</li>
+        <li>A physical representation.</li>
+        <li>A mathematical description.</li>
+        <li>A computer simulation.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Scientific model:</strong> A simplified
+        representation of an object, system or process
+        used to explain or predict its behaviour.
+      </div>
+
+      <p><strong>Examples in chemistry:</strong></p>
+
+      <ul>
+        <li>Ball-and-stick models of molecules.</li>
+        <li>Models showing the structure of atoms.</li>
+        <li>Particle diagrams showing solids, liquids and gases.</li>
+      </ul>
+
+      <p><strong>Advantages of models:</strong></p>
+
+      <ul>
+        <li>Make complex ideas easier to understand.</li>
+        <li>Help scientists communicate explanations.</li>
+        <li>Can help predict how a system behaves.</li>
+      </ul>
+
+      <p><strong>Limitations of models:</strong></p>
+
+      <ul>
+        <li>They simplify reality.</li>
+        <li>They may leave out important details.</li>
+        <li>They may become outdated when new evidence appears.</li>
+      </ul>
+
+      <div class="exam-tip">
+        ⭐ <strong>Exam tip:</strong> If asked about a model,
+        explain both what it helps us understand and
+        what its limitations are.
+      </div>
+    </div>
+
+
+    <div class="note" id="topic6">
+      <div class="card-number">1.6 · CHEMISTRY IN SOCIETY</div>
+      <h3>The importance of chemistry</h3>
+
+      <p>
+        Chemistry plays an important role in modern society.
+        It contributes to technology, healthcare, agriculture,
+        manufacturing and environmental protection.
+      </p>
+
+      <p><strong>Applications of chemistry:</strong></p>
+
+      <ul>
+        <li><strong>Medicine:</strong> Developing medicines and medical materials.</li>
+        <li><strong>Agriculture:</strong> Understanding fertilisers and soil chemistry.</li>
+        <li><strong>Energy:</strong> Developing batteries and alternative energy technologies.</li>
+        <li><strong>Environment:</strong> Monitoring pollution and developing cleaner processes.</li>
+        <li><strong>Industry:</strong> Producing plastics, metals, paints and other materials.</li>
+        <li><strong>Food:</strong> Understanding food composition and preservation.</li>
+      </ul>
+
+      <p><strong>Ethics and responsibility</strong></p>
+
+      <p>
+        Scientific developments can bring benefits but may
+        also create challenges. Scientists and society must
+        consider the possible environmental, health and
+        social effects of new technologies.
+      </p>
+
+      <div class="highlight">
+        <strong>Key concept:</strong> Chemistry can improve
+        quality of life, but scientific developments should
+        be evaluated responsibly.
+      </div>
+
+      <div class="exam-tip">
+        ⭐ <strong>Exam tip:</strong> Be prepared to give
+        real-world examples of how chemistry benefits society
+        and explain why responsible scientific research matters.
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <h3 style="font-size:14px">Have you finished the notes?</h3>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0">
+        Mark the chapter as completed when you've worked through it.
+      </p>
+      <button class="btn" onclick="completeChapter()">✓ Mark chapter complete</button>
+    </div>
+
+  </section>
+
+
+  <!-- FLASHCARDS -->
+
+  <section class="section" id="flashcards">
+
+    <div class="section-heading">
+      <h2>Flashcards 🧠</h2>
+      <p>Active recall is a great way to strengthen your memory.</p>
+    </div>
+
+    <div class="flashcard" onclick="flipCard()">
+      <small id="cardLabel">QUESTION · TAP TO REVEAL</small>
+      <h2 id="cardText"></h2>
+      <p>Click anywhere to flip ↻</p>
+    </div>
+
+    <div class="flash-progress" id="flashProgress"></div>
+
+    <div class="controls">
+      <button class="btn secondary" onclick="previousCard()">← Previous</button>
+      <button class="btn" onclick="flipCard()">Flip card</button>
+      <button class="btn secondary" onclick="nextCard()">Next →</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn secondary" onclick="shuffleCards()">↻ Shuffle cards</button>
+    </div>
+
+  </section>
+
+
+  <!-- QUIZ -->
+
+  <section class="section" id="quiz">
+
+    <div class="section-heading">
+      <h2>Test yourself ✏️</h2>
+      <p>Check how well you understand Chapter 1.</p>
+    </div>
+
+    <div class="progress-card" style="margin-bottom:20px">
+      <strong id="quizScore">Your score: 0 / 10</strong>
+      <p style="font-size:11px;color:var(--muted);margin-top:7px">
+        Select an answer for each question.
+      </p>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <button class="btn" onclick="resetQuiz()">↻ Restart quiz</button>
+
+  </section>
+
+
+  <!-- KEY FACTS -->
+
+  <section class="section" id="keyfacts">
+
+    <div class="section-heading">
+      <h2>Key facts to remember ✦</h2>
+      <p>Quick revision before testing yourself.</p>
+    </div>
+
+    <div class="note">
+      <h3>Essential definitions</h3>
+      <ul>
+        <li><strong>Science:</strong> The systematic investigation of the natural world using evidence.</li>
+        <li><strong>Hypothesis:</strong> A proposed explanation that can be tested.</li>
+        <li><strong>Independent variable:</strong> The variable deliberately changed.</li>
+        <li><strong>Dependent variable:</strong> The variable measured.</li>
+        <li><strong>Controlled variable:</strong> A variable kept constant.</li>
+        <li><strong>Peer review:</strong> Evaluation of research by other experts.</li>
+        <li><strong>Scientific model:</strong> A simplified representation of a system or process.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h3>Things you should be able to explain</h3>
+      <ul>
+        <li>How scientists investigate questions.</li>
+        <li>The difference between the three types of variables.</li>
+        <li>Why scientific knowledge changes over time.</li>
+        <li>Why scientists collaborate internationally.</li>
+        <li>Advantages and limitations of scientific models.</li>
+        <li>How chemistry contributes to society.</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip">
+      ⭐ Don't just memorise definitions. Practise applying
+      them to unfamiliar examples and experiments.
+    </div>
+
+  </section>
+
+
+  <footer>
+    <strong>studyspace.</strong><br><br>
+    Free Leaving Certificate resources for everyone.<br>
+    Learn together. Achieve together. ♡
+  </footer>
+
+</main>
+</div>
+
+
+<script>
+
+// NAVIGATION
+
+function showSection(id, button) {
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) button.classList.add('active');
+
+  document.getElementById('sidebar').classList.remove('open');
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+// DARK MODE
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+
+  localStorage.setItem(
+    'studyTheme',
+    document.body.classList.contains('dark') ? 'dark' : 'light'
+  );
+}
+
+if (localStorage.getItem('studyTheme') === 'dark') {
+  document.body.classList.add('dark');
+}
+
+
+// TOPIC GRID
+
+const topics = [
+  ["1.1","Introduction","Understanding what science is."],
+  ["1.2","How scientists work","The scientific method and experiments."],
+  ["1.3","Scientific ideas","How knowledge changes with evidence."],
+  ["1.4","Global science","Collaboration and peer review."],
+  ["1.5","Models in chemistry","Representing and understanding matter."],
+  ["1.6","Chemistry in society","Real-world applications of chemistry."]
+];
+
+const topicGrid = document.getElementById('topicGrid');
+
+topics.forEach((topic,index) => {
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.style.cursor = 'pointer';
+
+  div.innerHTML = `
+    <div class="card-number">${topic[0]}</div>
+    <h3>${topic[1]}</h3>
+    <p>${topic[2]}</p>
+    <p style="color:var(--accent);margin-top:13px;font-weight:700">
+      Read notes →
+    </p>
+  `;
+
+  div.onclick = () => {
+    showSection('notes');
+    document.getElementById('topic'+(index+1))
+      .scrollIntoView({behavior:'smooth'});
+  };
+
+  topicGrid.appendChild(div);
+});
+
+
+// NOTES SEARCH
+
+function searchNotes() {
+  const query = document.getElementById('searchNotes')
+    .value.toLowerCase();
+
+  document.querySelectorAll('.note').forEach(note => {
+    note.style.display =
+      note.innerText.toLowerCase().includes(query)
+      ? 'block' : 'none';
+  });
+}
+
+
+// CHAPTER PROGRESS
+
+function completeChapter() {
+  localStorage.setItem('chapter1Complete','true');
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed =
+    localStorage.getItem('chapter1Complete') === 'true';
+
+  document.getElementById('progressText').innerText =
+    completed ? '100% completed' : '0% completed';
+
+  document.getElementById('progressFill').style.width =
+    completed ? '100%' : '0%';
+}
+
+updateProgress();
+
+
+// FLASHCARDS
+
+let cards = [
+  ["What is science?","The systematic study of the natural world using evidence."],
+  ["What is a hypothesis?","A proposed explanation that can be tested."],
+  ["What is the independent variable?","The variable deliberately changed in an experiment."],
+  ["What is the dependent variable?","The variable measured or observed."],
+  ["What are controlled variables?","Factors kept constant during an experiment."],
+  ["Why are experiments repeated?","To check the reliability of results."],
+  ["What is peer review?","Experts evaluate research before publication."],
+  ["Why do scientific ideas change?","New evidence can challenge existing explanations."],
+  ["What is a scientific model?","A simplified representation of a system or process."],
+  ["Give one limitation of scientific models.","They simplify reality and may leave out details."],
+  ["Why is international collaboration important?","Scientists share expertise, resources and discoveries."],
+  ["Name two applications of chemistry.","Medicine and environmental protection."],
+  ["What is the purpose of a conclusion?","To interpret findings and answer the investigation question."],
+  ["What is chemistry?","The study of the composition, structure, properties and changes of matter."]
+];
+
+let cardIndex = 0;
+let flipped = false;
+
+function renderCard() {
+  const card = cards[cardIndex];
+
+  document.getElementById('cardText').innerText =
+    flipped ? card[1] : card[0];
+
+  document.getElementById('cardLabel').innerText =
+    flipped ? 'ANSWER · TAP TO RETURN' : 'QUESTION · TAP TO REVEAL';
+
+  document.getElementById('flashProgress').innerText =
+    `Card ${cardIndex+1} of ${cards.length}`;
+}
+
+function flipCard() {
+  flipped = !flipped;
+  renderCard();
+}
+
+function nextCard() {
+  cardIndex = (cardIndex+1) % cards.length;
+  flipped = false;
+  renderCard();
+}
+
+function previousCard() {
+  cardIndex = (cardIndex-1+cards.length) % cards.length;
+  flipped = false;
+  renderCard();
+}
+
+function shuffleCards() {
+  cards.sort(() => Math.random() - .5);
+  cardIndex = 0;
+  flipped = false;
+  renderCard();
+}
+
+renderCard();
+
+
+// QUIZ
+
+const questions = [
+  {
+    q:"What is the main purpose of science?",
+    a:["To memorise facts","To investigate the natural world","To prove every theory correct","To avoid experimentation"],
+    correct:1,
+    why:"Science investigates the natural world through observation and evidence."
+  },
+  {
+    q:"What is a hypothesis?",
+    a:["A final result","A scientific instrument","A testable proposed explanation","A controlled variable"],
+    correct:2,
+    why:"A hypothesis is an explanation that can be tested."
+  },
+  {
+    q:"Which variable is deliberately changed?",
+    a:["Dependent","Controlled","Independent","Constant"],
+    correct:2,
+    why:"The independent variable is the factor deliberately changed."
+  },
+  {
+    q:"Which variable is measured?",
+    a:["Dependent","Independent","Controlled","Constant"],
+    correct:0,
+    why:"The dependent variable is the outcome measured."
+  },
+  {
+    q:"Why are experiments repeated?",
+    a:["To change the hypothesis","To improve reliability","To remove all variables","To guarantee a theory"],
+    correct:1,
+    why:"Repeating experiments helps check whether findings are reliable."
+  },
+  {
+    q:"Why can scientific theories change?",
+    a:["Scientists get bored","Books become outdated","New evidence becomes available","Experiments are unnecessary"],
+    correct:2,
+    why:"New evidence may challenge existing scientific explanations."
+  },
+  {
+    q:"What is peer review?",
+    a:["Students marking homework","Experts evaluating research","Repeating an experiment alone","Writing a hypothesis"],
+    correct:1,
+    why:"Peer review involves evaluation by other experts."
+  },
+  {
+    q:"What is a scientific model?",
+    a:["An exact copy of reality","A simplified representation","A scientific law","A laboratory result"],
+    correct:1,
+    why:"Models simplify systems to help scientists understand them."
+  },
+  {
+    q:"Why is international collaboration useful?",
+    a:["It prevents new discoveries","It limits research","It shares knowledge and expertise","It removes experimentation"],
+    correct:2,
+    why:"Collaboration allows scientists to share expertise and resources."
+  },
+  {
+    q:"Which is an application of chemistry?",
+    a:["Developing medicines","Avoiding scientific research","Removing all experiments","Preventing technology"],
+    correct:0,
+    why:"Chemistry contributes to medicine, materials, energy and much more."
+  }
+];
+
+let answers = {};
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  questions.forEach((question,i) => {
+    const box = document.createElement('div');
+    box.className = 'question-box';
+
+    let html = `<h3>${i+1}. ${question.q}</h3>`;
+
+    question.a.forEach((option,j) => {
+      let state = '';
+
+      if (answers[i] !== undefined) {
+        if (j === question.correct) state = 'correct';
+        else if (j === answers[i]) state = 'wrong';
+      }
+
+      html += `
+        <button class="option ${state}"
+          onclick="answerQuestion(${i},${j})"
+          ${answers[i] !== undefined ? 'disabled' : ''}>
+          ${String.fromCharCode(65+j)}. ${option}
+        </button>
+      `;
+    });
+
+    if (answers[i] !== undefined) {
+      html += `<div class="feedback">
+        ${answers[i] === question.correct ? '✓ Correct!' : '✗ Not quite.'}
+        ${question.why}
+      </div>`;
+    }
+
+    box.innerHTML = html;
+    container.appendChild(box);
+  });
+
+  const score = questions.filter(
+    (q,i) => answers[i] === q.correct
+  ).length;
+
+  document.getElementById('quizScore').innerText =
+    `Your score: ${score} / 10 · ${Object.keys(answers).length} answered`;
+}
+
+function answerQuestion(i,j) {
+  if (answers[i] !== undefined) return;
+
+  answers[i] = j;
+  renderQuiz();
+}
+
+function resetQuiz() {
+  answers = {};
+  renderQuiz();
+}
+
+renderQuiz();
+
+</script>
+
+</body>
+</html>
