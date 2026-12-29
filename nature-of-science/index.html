@@ -76,6 +76,43 @@ footer{font-size:13px}
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:16px}nav{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){body{font-size:16px}.hero{padding:48px 18px 38px}.hero p{font-size:16.5px}.layout{padding:18px 12px 48px}.intro,.section,.revision,.practice,.sources{padding:21px}.two,.flashgrid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}h2{font-size:24px}h3{font-size:19px}p{font-size:16px}li{font-size:15.5px}th,td{padding:10px 11px}}
 
+
+/* 3D flashcard flip */
+.flashgrid{perspective:1200px;gap:14px}
+.flash{
+ position:relative;min-height:120px;height:120px;padding:0;
+ background:transparent;border:0;border-radius:16px;
+ transform-style:preserve-3d;
+ transition:transform .72s cubic-bezier(.2,.75,.25,1),filter .25s;
+ box-shadow:0 5px 16px #17243a12;
+}
+.flash:hover:not(.revealed){transform:translateY(-4px) rotateX(2deg);filter:drop-shadow(0 10px 12px #17243a18)}
+.flash:focus-visible{outline:3px solid #8a7ae5;outline-offset:4px}
+.flash span{
+ position:absolute;inset:0;display:flex;align-items:center;
+ padding:18px;border:1px solid #ded9f7;border-radius:16px;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ font-size:15.5px;line-height:1.55;box-shadow:inset 0 1px #ffffffb8;
+}
+.flash .front{
+ justify-content:space-between;text-align:left;
+ background:linear-gradient(135deg,#fff 0%,#f2efff 100%);
+ color:#30265f;
+}
+.flash .front:after{
+ content:"FLIP TO REVEAL  ↻";display:block;flex-shrink:0;
+ margin-left:12px;padding:6px 9px;border-radius:20px;
+ background:#e5e0ff;color:#6251b7;font-size:9px;font-weight:900;letter-spacing:.07em;
+}
+.flash .back{
+ display:flex;transform:rotateY(180deg);
+ background:linear-gradient(135deg,#e9f8f2 0%,#f5fffb 100%);
+ color:#155b47;border-color:#c4eadb;
+}
+.flash.revealed{transform:rotateY(180deg);box-shadow:0 10px 25px #17243a1c}
+.flash.revealed:hover{transform:rotateY(180deg) translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.flash{transition:none}.flash:hover:not(.revealed){transform:none}}
+
 </style>
 </head>
 <body>
