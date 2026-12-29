@@ -23,6 +23,59 @@ details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:
 footer{text-align:center;padding:25px;color:#9299a8;font-size:12px}
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:14px}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:2px}nav strong{grid-column:1/-1}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.hero{padding:43px 18px 34px}.layout{padding:18px 12px 48px}.intro,.section,.revision,.practice,.sources{padding:18px}.two,.flashgrid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}h2{font-size:20px}}
+
+/* STUDENT-FRIENDLY READING UPDATE — visual styling only */
+:root{--ink:#17243a;--muted:#53647c;--purple:#6755c7;--pale:#f0edff;--line:#e2e6f0;--highlight:#fff1a8;--highlight-edge:#f1d86c}
+body{font-size:17px;line-height:1.78;letter-spacing:.005em}
+header{height:70px}
+header a{font-size:14px}
+.hero{padding:66px 20px 52px;background:radial-gradient(ellipse at 50% 0%,#ded8ff 0%,#f0efff 40%,#f7f8fc 78%)}
+.hero h1{font-size:clamp(39px,5.4vw,58px);letter-spacing:-1.9px}
+.hero p{font-size:18px;line-height:1.65}
+.layout{max-width:1220px;grid-template-columns:245px minmax(0,1fr);gap:30px}
+nav{padding:19px;border-radius:18px;box-shadow:0 8px 24px #17243a08}
+nav strong{font-size:14px;color:var(--ink)}
+nav a{font-size:14px;padding:8px 10px;line-height:1.45}
+nav a:hover{transform:translateX(2px)}
+.intro,.section,.revision,.practice,.sources{padding:30px;margin-bottom:20px;border-radius:20px;box-shadow:0 8px 26px #17243a07}
+h2{font-size:clamp(25px,2.4vw,30px);line-height:1.25;letter-spacing:-.7px;margin-bottom:17px}
+h3{font-size:20px;line-height:1.35;margin:26px 0 10px;color:#293752}
+p{font-size:17px;line-height:1.8;margin:10px 0 15px}
+ul,ol{padding-left:25px}
+li{font-size:16.5px;line-height:1.75;margin:8px 0}
+main p strong,main li strong,td strong{font-weight:850;color:#26385b;background:linear-gradient(transparent 48%,var(--highlight) 48%);padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.callout{padding:17px 19px;margin:18px 0;border-radius:14px;background:linear-gradient(110deg,#f3f0ff,#fff9df);border:1px solid #e7e0ff;font-size:16.5px;line-height:1.75}
+.callout strong{color:#5544aa;font-size:1.02em}
+.important{font-size:11px;padding:6px 10px;border-radius:7px;letter-spacing:.6px}
+.definition{padding:16px 18px;margin:14px 0;border-radius:14px;background:linear-gradient(120deg,#fbfaff,#f4f7ff);border-color:#e4e3f6;font-size:16.5px;line-height:1.7}
+.definition strong{font-size:17px;margin-bottom:5px}
+.two{gap:14px}
+.mini{padding:18px;border-radius:15px;transition:transform .18s,box-shadow .18s}
+.mini:hover{transform:translateY(-2px);box-shadow:0 9px 22px #17243a0d}
+.mini h3{font-size:18px}
+.table-wrap{border:1px solid var(--line);border-radius:13px}
+table{font-size:15px}
+th,td{padding:13px 14px;line-height:1.6}
+th{font-size:14px;color:#34415d}
+.steps{gap:11px}
+.step{padding:15px;border-radius:13px;font-size:14.5px;line-height:1.65;background:linear-gradient(145deg,#faf9ff,#f5f7ff)}
+.step b{font-size:14px}
+details{border-radius:13px;overflow:hidden}
+summary{padding:15px 17px;font-size:15.5px;line-height:1.55}
+details .answer{padding:0 17px 16px;font-size:15.5px;line-height:1.75}
+.flashgrid{gap:12px}
+.flash{border-radius:14px;min-height:110px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.flash:hover{transform:translateY(-2px);border-color:#c9c0f4;box-shadow:0 9px 22px #17243a0d}
+.flash span{padding:17px;font-size:15.5px;line-height:1.65}
+.quiz-q{padding:17px 0}
+.quiz-q p{font-size:17px}
+.quiz-q label{font-size:15.5px;line-height:1.6;padding:3px 0}
+.button{padding:13px 18px;font-size:15px;border-radius:11px}
+.small{font-size:13.5px}
+footer{font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:16px}nav{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){body{font-size:16px}.hero{padding:48px 18px 38px}.hero p{font-size:16.5px}.layout{padding:18px 12px 48px}.intro,.section,.revision,.practice,.sources{padding:21px}.two,.flashgrid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}h2{font-size:24px}h3{font-size:19px}p{font-size:16px}li{font-size:15.5px}th,td{padding:10px 11px}}
+
 </style>
 </head>
 <body>
