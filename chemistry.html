@@ -1,94 +1,43 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chemistry | The Free LC</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2d"><title>Chemistry | The Free LC</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fffaf5;color:#302b42;font-family:Arial,sans-serif}
-header{background:white;padding:18px 7%;border-bottom:1px solid #eee}
-header a{color:#8066c9;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#eee9ff,#fce8f1)}
-.hero h1{font-size:42px}
-.hero p{color:#777187;line-height:1.6}
-.tag{background:white;color:#8066c9;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold}
-main{max-width:950px;margin:35px auto;padding:0 20px}
-h2{margin-top:35px}
-.intro{color:#777187;line-height:1.6}
-.topic{display:block;background:white;padding:22px;margin:15px 0;border-radius:15px;border:1px solid #eee9f5;text-decoration:none;color:#302b42;box-shadow:0 4px 15px #302b4209}
-.topic:hover{border-color:#8066c9;transform:translateY(-2px)}
-.topic h3{margin:0 0 10px;color:#8066c9}
-.topic p{color:#777187;line-height:1.6}
-.status{display:inline-block;background:#eee9ff;color:#8066c9;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:bold}
-.coming{background:#fce8f1;color:#925d78}
-footer{text-align:center;padding:35px;color:#777187}
-</style>
-</head>
-<body>
-
-<header>
-<a href="index.html">← THE FREE LC</a>
-</header>
-
-<section class="hero">
-<span class="tag">100% FREE STUDY RESOURCES</span>
-<h1>🧪 Chemistry</h1>
-<p>Your free space for Chemistry notes, revision and exam preparation.</p>
-<p>Education should never depend on how much money you have. 💗</p>
-</section>
-
-<main>
-<h2>🌷 Your Chemistry study space</h2>
-<p class="intro">Choose a topic below to start learning. We're building this resource for every Leaving Cert student.</p>
-
-<h2>📚 Chemistry lessons</h2>
-
-<a class="topic" href="atomic-structure.html">
-<h3>01. ⚛️ Atomic Structure</h3>
-<p>Atoms, protons, neutrons, electrons, isotopes and electronic configuration.</p>
-<span class="status">OPEN LESSON →</span>
-</a>
-
-<div class="topic">
-<h3>02. The Periodic Table</h3>
-<p>Elements, groups, periods and periodic trends.</p>
-<span class="status coming">COMING SOON</span>
-</div>
-
-<div class="topic">
-<h3>03. Chemical Bonding</h3>
-<p>Ionic, covalent and metallic bonding.</p>
-<span class="status coming">COMING SOON</span>
-</div>
-
-<div class="topic">
-<h3>04. The Mole</h3>
-<p>Molar mass, calculations and chemical equations.</p>
-<span class="status coming">COMING SOON</span>
-</div>
-
-<div class="topic">
-<h3>05. Acids and Bases</h3>
-<p>pH, neutralisation, indicators and titrations.</p>
-<span class="status coming">COMING SOON</span>
-</div>
-
-<div class="topic">
-<h3>06. Organic Chemistry</h3>
-<p>Hydrocarbons, functional groups and reactions.</p>
-<span class="status coming">COMING SOON</span>
-</div>
-
-<h2>💗 Our mission</h2>
-<p class="intro">The Free LC exists to make high-quality Leaving Cert study materials accessible to everyone, whether or not they can afford grinds or expensive subscriptions.</p>
-</main>
-
-<footer>
-<strong>THE FREE LC</strong>
-<p>Free education. Equal opportunity. One student at a time. 💗</p>
-</footer>
-
-</body>
-</html>
+:root{--ink:#17243a;--muted:#758196;--purple:#7967d8;--line:#e9eaf2}*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:70px;padding:0 clamp(18px,7vw,95px);display:flex;align-items:center;justify-content:space-between;background:#101b2d;color:white}.brand{color:white;text-decoration:none;font-weight:900;letter-spacing:-.5px}.brand span{color:#b8f0dc}.back{color:#d5deeb;text-decoration:none;font-size:13px;font-weight:650}.back:hover{color:#b8f0dc}
+.hero{padding:62px 20px 52px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#e8e3ff,#f7f8fc 70%)}.pill{display:inline-block;padding:8px 13px;border-radius:30px;background:#fff;border:1px solid #e1dcfb;color:#6e5bc9;font-size:10px;font-weight:850;letter-spacing:1px}.hero h1{margin:17px 0 10px;font-size:clamp(37px,5vw,53px);letter-spacing:-2px}.hero p{margin:0 auto;color:#6e7a8e;line-height:1.7;font-size:15px;max-width:540px}
+main{max-width:900px;margin:0 auto;padding:38px 20px 65px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.toolbar h2{font-size:19px;margin:0 0 4px;letter-spacing:-.5px}.toolbar p{font-size:12px;color:var(--muted);margin:0}.count{padding:8px 11px;background:#fff;border:1px solid var(--line);border-radius:10px;color:#6f5dc8;font-size:12px;font-weight:800;white-space:nowrap}
+.chapter-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chapter-card{min-height:105px;display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#fff;text-decoration:none;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s}.chapter-card:hover{transform:translateY(-3px);border-color:#c9c0f4;box-shadow:0 12px 28px #17243a0b}.chapter-number{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;background:#f0edff;color:#705dc9;font-weight:900;font-size:13px}.chapter-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.chapter-group{color:#9299aa;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.8px}.chapter-copy strong{font-size:13px;line-height:1.45;font-weight:750}.chapter-arrow{margin-left:auto;align-self:flex-start;color:#a2a8b7;font-size:17px}.chapter-card[hidden]{display:none}.empty{display:none;text-align:center;padding:35px;color:var(--muted);grid-column:1/-1;background:white;border-radius:15px;border:1px solid var(--line)}
+footer{text-align:center;padding:28px 20px;border-top:1px solid var(--line);color:#9299a8;font-size:12px}
+@media(max-width:640px){header{height:64px}.hero{padding:48px 18px 40px}.chapter-list{grid-template-columns:1fr;gap:10px}.chapter-card{min-height:88px}.chapter-copy strong{font-size:13px}main{padding:30px 16px 50px}.toolbar h2{font-size:17px}}
+</style></head><body>
+<header><a class="brand" href="index.html">THE FREE <span>LC.</span></a><a class="back" href="index.html">← All subjects</a></header>
+<section class="hero"><span class="pill">✦ YOUR FREE STUDY SPACE</span><h1>⚗️ Chemistry</h1><p>One chapter at a time. Find your topic, build your understanding and get exam-ready at your own pace.</p></section>
+<main><div class="toolbar"><div><h2>Explore the syllabus</h2><p>Choose a chapter to open your study space.</p></div><span class="count">26 chapters</span></div>
+<div class="chapter-list" id="chapterList"><a class="chapter-card" href="chapter.html?chapter=1" aria-label="Open Chapter 1: The Nature of Science">
+ <span class="chapter-number">01</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>The Nature of Science</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=2" aria-label="Open Chapter 2: Atomic Structure: The Nuclear Model">
+ <span class="chapter-number">02</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Atomic Structure: The Nuclear Model</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=3" aria-label="Open Chapter 3: Atomic Structure: The Bohr and Orbital Models">
+ <span class="chapter-number">03</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Atomic Structure: The Bohr and Orbital Models</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=4" aria-label="Open Chapter 4: The Periodic Table: Arrangement of Electrons">
+ <span class="chapter-number">04</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>The Periodic Table: Arrangement of Electrons</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=5" aria-label="Open Chapter 5: Chemical Bonding and Structure">
+ <span class="chapter-number">05</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Chemical Bonding and Structure</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=6" aria-label="Open Chapter 6: Electronegativity and the Continuum of Chemical Bonding">
+ <span class="chapter-number">06</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Electronegativity and the Continuum of Chemical Bonding</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=7" aria-label="Open Chapter 7: Families and Trends in the Periodic Table">
+ <span class="chapter-number">07</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Families and Trends in the Periodic Table</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=8" aria-label="Open Chapter 8: The Mole: The Chemist’s Counting Unit">
+ <span class="chapter-number">08</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>The Mole: The Chemist’s Counting Unit</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=9" aria-label="Open Chapter 9: Kinetic Theory of Matter and Behaviour of Gases">
+ <span class="chapter-number">09</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Kinetic Theory of Matter and Behaviour of Gases</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=10" aria-label="Open Chapter 10: Law of Conservation of Mass: Introducing Stoichiometry">
+ <span class="chapter-number">10</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Law of Conservation of Mass: Introducing Stoichiometry</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=11" aria-label="Open Chapter 11: Acids and Bases">
+ <span class="chapter-number">11</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Acids and Bases</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=12" aria-label="Open Chapter 12: Volumetric Analysis: Acid-Base">
+ <span class="chapter-number">12</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Volumetric Analysis: Acid-Base</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=13" aria-label="Open Chapter 13: Acid-Base Volumetric Exam-Style Questions">
+ <span class="chapter-number">13</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Acid-Base Volumetric Exam-Style Questions</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=14" aria-label="Open Chapter 14: Oxidation and Reduction">
+ <span class="chapter-number">14</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Oxidation and Reduction</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=15" aria-label="Open Chapter 15: Volumetric Analysis: Oxidation-Reduction">
+ <span class="chapter-number">15</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Volumetric Analysis: Oxidation-Reduction</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=16" aria-label="Open Chapter 16: Oxidation-Reduction Volumetric Exam-Style Questions">
+ <span class="chapter-number">16</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Oxidation-Reduction Volumetric Exam-Style Questions</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=17" aria-label="Open Chapter 17: Rates of Reaction">
+ <span class="chapter-number">17</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Rates of Reaction</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=18" aria-label="Open Chapter 18: Chemical Equilibrium">
+ <span class="chapter-number">18</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Chemical Equilibrium</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=19" aria-label="Open Chapter 19: pH and Indicators">
+ <span class="chapter-number">19</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>pH and Indicators</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=20" aria-label="Open Chapter 20: Environmental Chemistry">
+ <span class="chapter-number">20</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Environmental Chemistry</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=21" aria-label="Open Chapter 21: Thermochemistry">
+ <span class="chapter-number">21</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Thermochemistry</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=22" aria-label="Open Chapter 22: Electrochemistry">
+ <span class="chapter-number">22</span><span class="chapter-copy"><span class="chapter-group">Core Chemistry</span><strong>Electrochemistry</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=23" aria-label="Open Chapter 23: Allotropes of Carbon. Hydrocarbons">
+ <span class="chapter-number">23</span><span class="chapter-copy"><span class="chapter-group">Assessment & Exam Guide</span><strong>Allotropes of Carbon. Hydrocarbons</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=24" aria-label="Open Chapter 24: More Families of Organic Compounds">
+ <span class="chapter-number">24</span><span class="chapter-copy"><span class="chapter-group">Assessment & Exam Guide</span><strong>More Families of Organic Compounds</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=25" aria-label="Open Chapter 25: Reactions of Organic Compounds">
+ <span class="chapter-number">25</span><span class="chapter-copy"><span class="chapter-group">Assessment & Exam Guide</span><strong>Reactions of Organic Compounds</strong></span><span class="chapter-arrow">↗</span></a><a class="chapter-card" href="chapter.html?chapter=26" aria-label="Open Chapter 26: Stoichiometry: Limiting Reactants and Percentage Yield">
+ <span class="chapter-number">26</span><span class="chapter-copy"><span class="chapter-group">Assessment & Exam Guide</span><strong>Stoichiometry: Limiting Reactants and Percentage Yield</strong></span><span class="chapter-arrow">↗</span></a><div class="empty" id="empty">No chapters match that search.</div></div>
+</main><footer>THE FREE LC · Chemistry · Free learning for everyone</footer>
+</body></html>
