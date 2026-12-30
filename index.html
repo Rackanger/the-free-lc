@@ -54,6 +54,60 @@ footer{padding:29px 20px;text-align:center;color:#8b94a5;font-size:12px;border-t
 <a class="subject" href="#"><div class="emoji">🏛️</div><div><h3>History</h3><p>Essays, events and key themes.</p></div><span class="arrow">↗</span></a>
 </div>
 </section>
+
+<section class="create-section" id="create" aria-labelledby="create-title">
+  <div class="create-heading">
+    <div>
+      <span class="create-kicker">✦ YOUR PERSONAL STUDY STUDIO</span>
+      <h2 id="create-title">Create your own study set</h2>
+      <p>Turn a topic, your class notes or a video into a study resource that suits the way you learn.</p>
+    </div>
+    <div class="create-spark" aria-hidden="true">✎</div>
+  </div>
+  <div class="create-workspace">
+    <div class="create-left">
+      <h3>1. Choose your source</h3>
+      <div class="source-tabs" role="group" aria-label="Choose a source">
+        <button class="source-tab active" type="button" data-source="topic" aria-pressed="true">💡 A topic</button>
+        <button class="source-tab" type="button" data-source="notes" aria-pressed="false">📝 My notes</button>
+        <button class="source-tab" type="button" data-source="video" aria-pressed="false">▶️ YouTube</button>
+      </div>
+      <div class="source-panel" id="source-topic">
+        <label for="create-topic">What do you want to learn?</label>
+        <input id="create-topic" type="text" placeholder="e.g. Cell division, Irish poetry, algebra…" maxlength="180">
+        <p class="field-hint">Add a subject or a specific topic to get started.</p>
+      </div>
+      <div class="source-panel" id="source-notes" hidden>
+        <label for="create-notes">Paste or type your class notes</label>
+        <textarea id="create-notes" rows="5" placeholder="Paste your notes here…"></textarea>
+        <p class="field-hint">Your notes will be the source for your study material.</p>
+      </div>
+      <div class="source-panel" id="source-video" hidden>
+        <label for="create-video">Paste a YouTube link</label>
+        <input id="create-video" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…">
+        <p class="field-hint">A transcript or captions need to be available for video-based resources.</p>
+      </div>
+    </div>
+    <div class="create-right">
+      <h3>2. Choose what to make</h3>
+      <div class="format-options" role="group" aria-label="Choose a study resource">
+        <button class="format-option selected" type="button" data-format="Study notes" aria-pressed="true"><span>📖</span><b>Study notes</b><small>Clear explanations</small></button>
+        <button class="format-option" type="button" data-format="Flashcards" aria-pressed="false"><span>🗂️</span><b>Flashcards</b><small>Practise recall</small></button>
+        <button class="format-option" type="button" data-format="Quiz" aria-pressed="false"><span>🧠</span><b>Quiz</b><small>Test what you know</small></button>
+        <button class="format-option" type="button" data-format="Fill in the blanks" aria-pressed="false"><span>✍️</span><b>Fill the blanks</b><small>Check key facts</small></button>
+        <button class="format-option" type="button" data-format="Summary" aria-pressed="false"><span>✨</span><b>Summary</b><small>Get the big picture</small></button>
+        <button class="format-option" type="button" data-format="Mixed practice" aria-pressed="false"><span>🎯</span><b>Mixed practice</b><small>A bit of everything</small></button>
+      </div>
+    </div>
+    <div class="create-footer">
+      <div class="create-save-note"><span aria-hidden="true">🔒</span><span><b>Your study space</b><small>Saved sets and personal progress will be part of the account-based version.</small></span></div>
+      <button class="create-submit" id="create-submit" type="button">Prepare my study set <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="create-feedback" id="create-feedback" role="status" aria-live="polite">AI creation and saving are not connected yet. This section is the starting interface; it won’t pretend to generate or save material until those services are in place.</p>
+  </div>
+  <p class="create-footnote">Note: YouTube resources depend on transcript or caption availability.</p>
+</section>
+
 <section class="banner" id="mission"><h2>Education shouldn't depend on money.</h2><p>StudyQuest is a student-first project with one simple goal: make useful Leaving Cert study resources free and accessible to every student in Ireland.</p></section>
 </main>
 <footer>STUDYQUEST · Free study resources for Irish students · 2026</footer>
@@ -76,7 +130,32 @@ function filterSubjects(){
 }
 search.addEventListener('input',filterSubjects);
 form.addEventListener('submit',event=>{event.preventDefault();filterSubjects();document.getElementById('subjects').scrollIntoView({behavior:'smooth'});});
+
 filterSubjects();
+
+// Create studio: source and format selection only. Generation/saving require a connected backend.
+const sourceTabs=[...document.querySelectorAll('.source-tab')];
+const sourcePanels=[...document.querySelectorAll('.source-panel')];
+sourceTabs.forEach(tab=>tab.addEventListener('click',()=>{
+  const selected=tab.dataset.source;
+  sourceTabs.forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+  sourcePanels.forEach(panel=>{panel.hidden=panel.id!=='source-'+selected;});
+  document.getElementById('create-feedback').textContent='Source selected. Choose a resource format, then prepare your study set. AI generation and saving still need to be connected.';
+}));
+const formatOptions=[...document.querySelectorAll('.format-option')];
+formatOptions.forEach(option=>option.addEventListener('click',()=>{
+  formatOptions.forEach(item=>{const active=item===option;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
+  document.getElementById('create-feedback').textContent=option.dataset.format+' selected. Add your source above. AI generation and saving still need to be connected.';
+}));
+document.getElementById('create-submit').addEventListener('click',()=>{
+  const activeSource=document.querySelector('.source-tab.active').dataset.source;
+  const sourceValue=activeSource==='topic'?document.getElementById('create-topic').value.trim():activeSource==='notes'?document.getElementById('create-notes').value.trim():document.getElementById('create-video').value.trim();
+  const feedback=document.getElementById('create-feedback');
+  if(!sourceValue){feedback.textContent='Add a topic, paste your notes or enter a YouTube link first.';return;}
+  if(activeSource==='video'&&!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(sourceValue)){feedback.textContent='Please enter a valid YouTube URL.';return;}
+  const format=document.querySelector('.format-option.selected').dataset.format;
+  feedback.textContent='Your '+format.toLowerCase()+' request is set up. AI generation and saving are not connected yet, so no study set has been created or stored.';
+});
 </script>
 </body>
 </html>
