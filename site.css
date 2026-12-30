@@ -112,3 +112,41 @@ footer{color:#8a8ca1!important}
 .search-submit:hover{background:#5140b8;transform:translateY(-1px)}
 .search-status{min-height:20px;margin:10px auto 0;color:#6b6684;font-size:12px;font-weight:700}
 @media(max-width:520px){.search-wrap{gap:3px}.search-wrap .search{padding-left:34px!important}.search-submit{padding:11px 12px;font-size:11px}}
+
+
+/* StudyQuest Create studio */
+.create-section{max-width:1112px;margin:12px auto 58px;padding:clamp(23px,4vw,42px);border:1px solid #e6e1f3;border-radius:27px;background:linear-gradient(135deg,#fff 0%,#faf8ff 58%,#f0fcf6 100%);box-shadow:0 15px 38px rgba(48,38,100,.07)}
+.create-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}
+.create-kicker{display:inline-block;margin-bottom:9px;color:#7057df;font-size:10px;font-weight:950;letter-spacing:1.5px}
+.create-heading h2{margin:0 0 7px;font-size:clamp(24px,3vw,32px);letter-spacing:-1.1px}
+.create-heading p{max-width:610px;margin:0;color:#69758d;font-size:14px;line-height:1.65}
+.create-spark{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:20px;background:#eeeaff;color:#6652d2;font-size:31px;transform:rotate(-7deg)}
+.create-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;padding:23px;border:1px solid #ebe7f5;border-radius:21px;background:rgba(255,255,255,.9)}
+.create-workspace h3{margin:0 0 13px;font-size:14px;letter-spacing:-.2px}
+.source-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.source-tab{border:1px solid #e9e5f3;border-radius:11px;background:#fff;padding:10px 12px;color:#626982;font-size:12px;font-weight:800;cursor:pointer}
+.source-tab.active{border-color:#cfc5ff;background:#f0edff;color:#5544b8}
+.source-panel label{display:block;margin:4px 0 8px;color:#4d526b;font-size:12px;font-weight:850}
+.source-panel input,.source-panel textarea{width:100%;border:1px solid #e5e1ef;border-radius:12px;background:#fbfaff;padding:13px 14px;color:#252440;font:inherit;font-size:13px;outline:none;resize:vertical}
+.source-panel input:focus,.source-panel textarea:focus{border-color:#8b79e9;box-shadow:0 0 0 3px #7057df18}
+.field-hint{margin:8px 0 0;color:#858ba0;font-size:11px;line-height:1.5}
+.format-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.format-option{min-height:94px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:12px;border:1px solid #ebe7f4;border-radius:13px;background:#fff;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.format-option:hover{transform:translateY(-2px);border-color:#cfc5ff}
+.format-option.selected{border-color:#b9aaff;background:#f3f0ff;box-shadow:inset 0 0 0 1px #d5ccff}
+.format-option>span{font-size:18px;margin-bottom:2px}
+.format-option b{color:#343052;font-size:11px}
+.format-option small{color:#858ba0;font-size:10px;line-height:1.35}
+.create-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid #efedf5}
+.create-save-note{display:flex;align-items:center;gap:10px}
+.create-save-note>span:first-child{font-size:20px}
+.create-save-note b,.create-save-note small{display:block}
+.create-save-note b{font-size:11px;color:#44415e}
+.create-save-note small{max-width:320px;margin-top:2px;color:#81869a;font-size:10px;line-height:1.45}
+.create-submit{border:0;border-radius:12px;background:#7057df;color:#fff;padding:13px 17px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 7px 15px #7057df2b;transition:background .18s,transform .18s}
+.create-submit:hover{background:#5140b8;transform:translateY(-1px)}
+.create-submit span{margin-left:8px}
+.create-feedback{grid-column:1/-1;margin:0;padding:11px 13px;border-radius:10px;background:#f5f3fb;color:#6b6684;font-size:11px;line-height:1.55}
+.create-footnote{margin:12px 3px 0;color:#8a8ca1;font-size:10px}
+@media(max-width:760px){.create-section{margin:8px 16px 42px}.create-workspace{grid-template-columns:1fr;padding:17px}.create-footer{grid-column:1;align-items:flex-start;flex-direction:column}.create-feedback{grid-column:1}.create-save-note small{max-width:none}}
+@media(max-width:440px){.create-heading{align-items:flex-start}.create-spark{width:46px;height:46px;border-radius:15px;font-size:23px}.format-options{grid-template-columns:repeat(2,minmax(0,1fr))}.source-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.source-tab{padding:9px 5px;font-size:10px}}
