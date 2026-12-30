@@ -29,6 +29,7 @@ footer{padding:29px 20px;text-align:center;color:#8b94a5;font-size:12px;border-t
 @media(max-width:600px){header{height:68px}nav{gap:14px}nav a{font-size:12px}.hero{padding:58px 18px 54px}.hero h1{letter-spacing:-1.8px}.section{padding:39px 18px}.grid{grid-template-columns:1fr}.subject{min-height:116px}.banner{margin:0 16px 40px;padding:30px 20px}.game-strip{margin:0 16px 8px;padding:19px;align-items:flex-start}.game-tag{white-space:normal;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header><a class="logo" href="index.html" style="color:white;text-decoration:none">THE FREE <span>LC.</span></a><nav><a href="#subjects">Subjects</a><a href="#mission">Our mission</a></nav></header>
@@ -36,7 +37,7 @@ footer{padding:29px 20px;text-align:center;color:#8b94a5;font-size:12px;border-t
 <div class="eyebrow">✦ Made for Irish students</div>
 <h1>Your Leaving Cert.<br><span>Your way forward.</span></h1>
 <p>Good study resources should be available to everyone. Find your subject, explore the topics and learn at your own pace — completely free.</p>
-<div class="search-wrap"><span class="search-icon">⌕</span><input class="search" id="search" type="search" placeholder="Search for a subject..." aria-label="Search subjects"></div>
+<form class="search-wrap" id="subjectSearchForm" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search for a subject..." aria-label="Search subjects" autocomplete="off"><button class="search-submit" type="submit">Find subject</button></form><p class="search-status" id="searchStatus" aria-live="polite"></p>
 </section>
 <main>
 <section class="game-strip" aria-label="Study journey"><div class="game-copy"><div class="game-icon">🏆</div><div><h2>Your next achievement starts here</h2><p>Choose a subject, explore a topic and build your study momentum.</p></div></div><span class="game-tag">YOUR STUDY QUEST ✨</span></section>
@@ -58,7 +59,24 @@ footer{padding:29px 20px;text-align:center;color:#8b94a5;font-size:12px;border-t
 <footer>THE FREE LC · Free study resources for Irish students · 2026</footer>
 <script>
 const search=document.getElementById('search');
-search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('.subject').forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q)});});
+const form=document.getElementById('subjectSearchForm');
+const cards=[...document.querySelectorAll('.subject')];
+const status=document.getElementById('searchStatus');
+function filterSubjects(){
+  const query=search.value.trim().toLocaleLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+    const matches=card.textContent.toLocaleLowerCase().includes(query);
+    card.hidden=!matches;
+    if(matches) visible++;
+  });
+  status.textContent=query
+    ? (visible ? visible+' subject'+(visible===1?'':'s')+' found.' : 'No subjects found. Try a different search.')
+    : 'Showing all '+cards.length+' subjects.';
+}
+search.addEventListener('input',filterSubjects);
+form.addEventListener('submit',event=>{event.preventDefault();filterSubjects();document.getElementById('subjects').scrollIntoView({behavior:'smooth'});});
+filterSubjects();
 </script>
 </body>
 </html>
