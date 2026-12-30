@@ -1,4 +1,4 @@
-/* The Free LC — shared visual system. Presentation only; study content and learning logic remain in each page. */
+/* StudyQuest — shared visual system. Presentation only; study content and learning logic remain in each page. */
 :root{--flc-ink:#202044;--flc-muted:#68708b;--flc-paper:#f7f6fc;--flc-purple:#7057df;--flc-purple-dark:#5140b8;--flc-lilac:#eeeaff;--flc-mint:#d9f7e9;--flc-coral:#ff8878;--flc-yellow:#ffe39a;--flc-line:#e9e6f3;--flc-shadow:0 12px 32px rgba(48,38,100,.08);--flc-radius:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
