@@ -113,6 +113,35 @@ footer{font-size:13px}
 .flash.revealed:hover{transform:rotateY(180deg) translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.flash{transition:none}.flash:hover:not(.revealed){transform:none}}
 
+
+/* The Free LC visual refresh — presentation only */
+:root{--ink:#19213b;--muted:#68758d;--purple:#7057e8;--pale:#f0edff;--line:#e7e8f2}
+body{background:#f7f8ff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#171d38;color:#fff;box-shadow:0 5px 22px #151b3512}
+header a{font-weight:850}
+header .brand span,.brand span{color:#baf3dc}
+.hero{background:radial-gradient(ellipse at 88% 0%,#a99bff55,transparent 32%),radial-gradient(ellipse at 8% 100%,#baf3dc33,transparent 26%),linear-gradient(125deg,#171d38,#29214e);color:#fff}
+.hero p{color:#d2d7e8}
+.pill,.tag{border-radius:999px}
+.wrap,.layout{max-width:1220px}
+nav,.tabs,.section,.term,.question,.intro,.revision,.practice,.sources{border-radius:19px}
+nav,.intro,.section,.revision,.practice,.sources,.section,.term,.question{box-shadow:0 9px 26px #20284b09}
+nav a,.tab{border-radius:10px;transition:background .18s,color .18s,transform .18s}
+nav a:hover{background:#f0edff;color:#7057e8}
+.tab.active{color:#fff;background:#7057e8;box-shadow:0 5px 13px #7057e833}
+.section h2,h2{letter-spacing:-.7px}
+.term,.mini,.definition{border-radius:14px}
+.flash,.face,.flash span{border-radius:16px}
+.flash:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9a8af5;outline-offset:3px}
+.option{border-radius:12px;padding:12px 14px;transition:border-color .15s,background .15s}
+.option:hover:not(:disabled){border-color:#a99af1;background:#f4f1ff}
+.btn,.button,.nav a{border-radius:12px;transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:hover,.button:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:0 7px 16px #7057e82b}
+.btn{background:linear-gradient(135deg,#7057e8,#8b75f0)}
+.btn.alt{background:#efedff;color:#5948b4}
+.nav a{background:#fff;border:1px solid #e8e8f2}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:15px}nav{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
